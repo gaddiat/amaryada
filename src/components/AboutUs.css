@@ -1,0 +1,494 @@
+/* ─────────────────────────────────────────────────────────────
+   About Us — trigger button + full-screen overlay
+   Monochrome / frosted-glass to match the WebGL landing scene.
+   Canvas sits at z-index 1 (styles.css); this layer lives above it.
+   ───────────────────────────────────────────────────────────── */
+
+/* ── Trigger (top-right pill) ── */
+
+.about-trigger {
+  position: fixed;
+  top: max(1.25rem, env(safe-area-inset-top));
+  right: max(1.25rem, env(safe-area-inset-right));
+  z-index: 50;
+  padding: 0.6rem 1.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s linear 0.35s,
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Soft entrance on load (and re-entrance after the overlay closes) */
+.about-trigger:not(.about-trigger--hidden) {
+  animation: about-trigger-in 1.2s ease 0.6s both;
+}
+
+@keyframes about-trigger-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.about-trigger:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.about-trigger:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.about-trigger--hidden {
+  opacity: 0;
+  visibility: hidden; /* also removes it from tab order while the overlay is open */
+  pointer-events: none;
+}
+
+/* ── Overlay shell ── */
+
+.about-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s ease,
+    visibility 0s linear 0.45s;
+}
+
+.about-overlay--open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease;
+}
+
+/* ── Fixed chrome (stays put while content scrolls) ── */
+
+.about-close {
+  position: absolute;
+  top: max(1.1rem, env(safe-area-inset-top));
+  right: max(1.1rem, env(safe-area-inset-right));
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.about-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+.about-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.about-brand {
+  position: absolute;
+  top: max(1.8rem, env(safe-area-inset-top));
+  left: max(1.5rem, env(safe-area-inset-left));
+  z-index: 2;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  user-select: none;
+}
+
+/* ── Scroll container (has its own scroll — landing stays locked) ── */
+
+.about-overlay__scroller {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(5.5rem, 12vh, 8rem) clamp(1.5rem, 6vw, 5rem) 2.5rem;
+  scrollbar-width: none; /* Firefox */
+}
+
+.about-overlay__scroller::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+#how-it-works {
+  scroll-margin-top: 4.5rem;
+}
+
+/* ── Section 1: Hero ── */
+
+.about-hero {
+  text-align: center;
+  padding-bottom: 1rem;
+}
+
+.about-hero h2 {
+  color: #ffffff;
+  font-size: clamp(2.1rem, 5.5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  max-width: 16ch;
+  margin: 0 auto;
+}
+
+.about-hero__sub {
+  color: #a1a1aa;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  line-height: 1.55;
+  max-width: 55ch;
+  margin: 1.6rem auto 0;
+}
+
+.about-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+  margin-top: 2.6rem;
+}
+
+/* ── Shared section chrome ── */
+
+.about-section {
+  margin-top: 4rem;
+  padding-top: 3.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-section h3 {
+  color: #ffffff;
+  font-size: clamp(1.45rem, 3vw, 2.1rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+}
+
+.about-section > p {
+  color: #a1a1aa;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  max-width: 68ch;
+  margin: 1.2rem 0 0;
+}
+
+.about-callout {
+  max-width: 68ch;
+  margin-top: 1.9rem;
+  padding: 1.4rem 1.5rem;
+  color: #d4d4d8;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-left: 2px solid #ffffff;
+  border-radius: 14px;
+}
+
+.about-callout strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* ── Section 3: Feature columns ── */
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.6rem;
+}
+
+.about-feature {
+  padding: 1.75rem 1.6rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+}
+
+.about-feature__icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.4rem;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.about-feature h4 {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.about-feature p {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0.65rem 0 0;
+}
+
+/* ── Section 4: Steps ── */
+
+.about-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin: 2.6rem 0 0;
+  padding: 0;
+}
+
+.about-step {
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 1.4rem;
+}
+
+.about-step__num {
+  display: block;
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.about-step h4 {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.9rem 0 0;
+}
+
+.about-step p {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0.65rem 0 0;
+}
+
+/* ── Section 5: Footer CTA ── */
+
+.about-cta {
+  text-align: center;
+  margin-top: 4.5rem;
+  padding-top: 4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-cta h3 {
+  color: #ffffff;
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 20ch;
+  margin: 0 auto;
+}
+
+.about-cta p {
+  color: #a1a1aa;
+  font-size: 1.05rem;
+  margin: 1.2rem 0 0;
+}
+
+.about-cta .btn {
+  margin-top: 2.4rem;
+}
+
+/* ── Footer ── */
+
+.about-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 4.5rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #71717a;
+  font-size: 0.85rem;
+}
+
+.about-footer a {
+  color: #a1a1aa;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.about-footer a:hover {
+  color: #ffffff;
+}
+
+/* ── Buttons ── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  border-radius: 999px;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.btn--primary {
+  color: #000000;
+  background: #ffffff;
+  border: 1px solid #ffffff;
+}
+
+.btn--primary:hover {
+  background: rgba(255, 255, 255, 0.86);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 40px rgba(255, 255, 255, 0.18);
+}
+
+.btn--ghost {
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: #ffffff;
+}
+
+.btn--large {
+  padding: 1.05rem 2.4rem;
+  font-size: 1.02rem;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ── Staggered entrance when the overlay opens ── */
+
+@keyframes about-rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.about-overlay--open .about-overlay__scroller > * {
+  animation: about-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about-overlay--open .about-overlay__scroller > *:nth-child(2) {
+  animation-delay: 0.07s;
+}
+.about-overlay--open .about-overlay__scroller > *:nth-child(3) {
+  animation-delay: 0.14s;
+}
+.about-overlay--open .about-overlay__scroller > *:nth-child(4) {
+  animation-delay: 0.21s;
+}
+.about-overlay--open .about-overlay__scroller > *:nth-child(5) {
+  animation-delay: 0.28s;
+}
+.about-overlay--open .about-overlay__scroller > *:nth-child(6) {
+  animation-delay: 0.35s;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 900px) {
+  .about-features,
+  .about-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-section {
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+  }
+
+  .about-cta {
+    margin-top: 3.5rem;
+    padding-top: 3rem;
+  }
+
+  .about-footer {
+    margin-top: 3.5rem;
+  }
+}
+
+/* ── Respect reduced-motion preferences ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-overlay--open .about-overlay__scroller > *,
+  .about-trigger:not(.about-trigger--hidden) {
+    animation: none;
+  }
+
+  .about-overlay,
+  .about-trigger,
+  .about-close,
+  .btn {
+    transition: none;
+  }
+}

@@ -1,5 +1,5 @@
 import { useRef, useMemo } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 // HOISTED MATH: Calculate the massive array outside the React component.
@@ -13,9 +13,7 @@ for (let i = 0; i < count; i++) {
 }
 
 export function WaterRipples() {
-  const pointsRef = useRef();
   const materialRef = useRef();
-  const { viewport } = useThree();
 
   const shaderMaterial = useMemo(() => {
     return new THREE.ShaderMaterial({
@@ -69,7 +67,7 @@ export function WaterRipples() {
   });
 
   return (
-    <points ref={pointsRef} position={[0, 0, -2]}>
+    <points position={[0, 0, -2]}>
       <bufferGeometry>
         {/* Pass the pre-calculated array here */}
         <bufferAttribute

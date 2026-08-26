@@ -1,67 +1,42 @@
-import { Suspense } from "react";
+import { Suspense, useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Environment, Lightformer, Preload } from "@react-three/drei";
-import { WaterRipples } from "./components/WaterRipples";
-import { GlassText } from "./components/GlassText";
+import { Preload } from "@react-three/drei";
+import { ParticleOcean, IS_MOBILE } from "./components/ParticleOcean";
+import { InkWordmark } from "./components/InkWordmark";
+import { AboutUs } from "./components/AboutUs";
 import "./styles.css";
 
+/* Revert path: EnsoTide.jsx and GlassText.jsx remain in
+   src/components, unimported. To restore that version, re-import
+   them here and re-add the spotLights + Environment/Lightformer
+   block from git history (they were removed because nothing in
+   this scene is lit — all materials are custom shaders now). */
+
 export default function App() {
+  const [aboutOpen, setAboutOpen] = useState(false);
+
   return (
-    <Canvas
-      camera={{ position: [0, 0, 7], fov: 50 }}
-      dpr={[1, 2]}
-      gl={{ antialias: true, alpha: false }}
-    >
-      <color attach="background" args={["#000000"]} />
+    <>
+      <Canvas
+        camera={{ position: [0, 0, 7], fov: 50 }}
+        dpr={IS_MOBILE ? [1, 1.5] : [1, 2]}
+        gl={{ antialias: true, alpha: false }}
+        frameloop={aboutOpen ? "never" : "always"}
+      >
+        <color attach="background" args={["#000000"]} />
 
-      <spotLight
-        position={[0, 5, 5]}
-        angle={0.5}
-        penumbra={1}
-        intensity={2}
-        color="#ffffff"
+        <Suspense fallback={null}>
+          <ParticleOcean />
+          <InkWordmark />
+          <Preload all />
+        </Suspense>
+      </Canvas>
+
+      <AboutUs
+        open={aboutOpen}
+        onOpen={() => setAboutOpen(true)}
+        onClose={() => setAboutOpen(false)}
       />
-      <spotLight
-        position={[0, -5, 5]}
-        angle={0.5}
-        penumbra={1}
-        intensity={1}
-        color="#aaaaaa"
-      />
-
-      {/* Suspense allows the black background to show instantly while 3D assets load */}
-      <Suspense fallback={null}>
-        {/* frames={1} is a massive optimization. It bakes the lighting on frame 1 and stops calculating it! */}
-        <Environment resolution={512} frames={1}>
-          <Lightformer
-            intensity={3}
-            form="rect"
-            color="white"
-            position={[0, 4, -2]}
-            scale={[20, 1, 1]}
-          />
-          <Lightformer
-            intensity={2}
-            form="rect"
-            color="white"
-            position={[0, -4, -2]}
-            scale={[20, 1, 1]}
-          />
-          <Lightformer
-            intensity={0.5}
-            form="circle"
-            color="white"
-            position={[0, 0, -10]}
-            scale={[10, 10, 1]}
-          />
-        </Environment>
-
-        <WaterRipples />
-        <GlassText />
-
-        {/* Preload forces the GPU to compile all heavy shaders before revealing the scene, eliminating the stutter */}
-        <Preload all />
-      </Suspense>
-    </Canvas>
+    </>
   );
 }
