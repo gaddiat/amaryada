@@ -3,6 +3,8 @@ import "./AboutUs.css";
 
 const EMAIL = "info@amaryada.com";
 
+const DISCLAIMER =
+  "Disclaimer: Amaryada LLC is a technology consulting firm, not a law firm or a Registered Investment Adviser. The sovereign audits and software-generated reports provided by Amaryada are for informational and risk-assessment purposes only and do not constitute formal legal advice. Clients should consult with qualified legal counsel before making final determinations regarding SEC regulatory compliance.";
 // Every contact action routes to email for now.
 const mailto = (subject) =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
@@ -200,12 +202,13 @@ export function AboutUs({ open, onOpen, onClose }) {
 
           {/* Section 3 — The Solution */}
           <section className="about-section">
-            <h3>The Sovereign Audit Advantage</h3>
+            <h3>The Sovereign Audit Advantage: Amaryada</h3>
             <p>
-              We don't use the public cloud. We bring the audit to the data.
-              Using dedicated, offline AI infrastructure, we cross-reference
-              your entire marketing corpus directly against SEC enforcement
-              precedents.
+              Amaryada means boundless. We believe your data security should be
+              exactly that. We don't use the public cloud. We bring the audit to
+              the data. Using dedicated, offline AI infrastructure, we
+              cross-reference your entire marketing corpus directly against SEC
+              enforcement precedents.
             </p>
             <div className="about-features">
               {FEATURES.map(({ Icon, title, body }) => (
@@ -222,7 +225,7 @@ export function AboutUs({ open, onOpen, onClose }) {
 
           {/* Section 4 — How It Works */}
           <section className="about-section" id="how-it-works">
-            <h3>How It Works</h3>
+            <h3>Our Process</h3>
             <ol className="about-steps">
               {STEPS.map((step, index) => (
                 <li className="about-step" key={step.title}>
@@ -249,8 +252,11 @@ export function AboutUs({ open, onOpen, onClose }) {
           </section>
 
           <footer className="about-footer">
-            <span>amaryada</span>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <div className="about-footer__row">
+              <span>amaryada</span>
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </div>
+            <p className="about-disclaimer">{DISCLAIMER}</p>
           </footer>
         </div>
       </div>
