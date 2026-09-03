@@ -9,6 +9,8 @@
 
     <!-- PRIMARY SEO META TAGS -->
     <title>amaryada — Air-Gapped SEC Marketing Rule Audits for RIAs</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <meta
       name="title"
       content="amaryada — Air-Gapped SEC Marketing Rule Audits for RIAs"
@@ -50,6 +52,17 @@
       content="Amaryada LLC: 100% air-gapped SEC Marketing Rule audits for boutique wealth management firms. Zero cloud leaks."
     />
     <meta name="twitter:image" content="https://amaryada.com/og-image.jpg" />
+
+    <script>
+      // Restore the deep link saved by 404.html before the app mounts.
+      (function () {
+        var r = sessionStorage.redirect;
+        if (r) {
+          delete sessionStorage.redirect;
+          if (r === "/about-us") history.replaceState(null, "", r);
+        }
+      })();
+    </script>
 
     <!-- STRUCTURED DATA (JSON-LD) -->
     <script type="application/ld+json">
@@ -119,7 +132,7 @@
         margin: 0;
       }
     </style>
-    <script type="module" crossorigin src="./assets/index-DvvpkVZW.js"></script>
+    <script type="module" crossorigin src="./assets/index-C4phKRKa.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CBEeLBx4.css">
   </head>
   <body>
