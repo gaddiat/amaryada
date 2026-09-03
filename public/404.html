@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>amaryada</title>
+    <script>
+      // GitHub Pages SPA shim: deep links like /about-us land on the 404
+      // page. Save the destination, redirect to the app, let it restore.
+      (function () {
+        if (location.pathname === "/about-us") {
+          sessionStorage.redirect = "/about-us";
+        }
+        location.replace("/");
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
