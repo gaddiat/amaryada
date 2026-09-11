@@ -3,14 +3,19 @@ import "./AboutUs.css";
 
 const EMAIL = "info@amaryada.com";
 
-const DISCLAIMER =
-  "Disclaimer: Amaryada LLC is a technology consulting firm, not a law firm or a Registered Investment Adviser. The sovereign audits and software-generated reports provided by Amaryada are for informational and risk-assessment purposes only and do not constitute formal legal advice. Clients should consult with qualified legal counsel before making final determinations regarding SEC regulatory compliance.";
 // Every contact action routes to email for now.
 const mailto = (subject) =>
   `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}`;
 
-/* Monochrome line icons — the spec's 🔒📄⚖️ are colorful emojis, which
-   would break the strict B&W aesthetic. Swap back to text emojis if preferred. */
+// Required legal disclaimer — verbatim. Appears in this overlay's footer
+// and in the static site footer (index.html).
+const DISCLAIMER =
+  "Amaryada LLC is an Ohio technology consulting firm. It is not a law firm, a Registered Investment Adviser, or an accounting firm, and its reviews are not legal advice, audit opinions, or attestations. Reports are software-assisted risk assessments for informational purposes. Clients should consult qualified legal counsel before making compliance determinations. Amaryada does not guarantee any regulatory outcome.";
+
+// SEC Marketing Rule sweep announcement — verify before launch (see notes).
+const SEC_SWEEP_URL = "https://www.sec.gov/newsroom/press-releases/2024-121";
+
+/* Monochrome line icons — strict B&W aesthetic. */
 const icon = {
   width: 22,
   height: 22,
@@ -23,10 +28,11 @@ const icon = {
   "aria-hidden": "true",
 };
 
-const LockIcon = () => (
+const ServerIcon = () => (
   <svg {...icon}>
-    <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
-    <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5" />
+    <rect x="3.5" y="4" width="17" height="6.5" rx="2" />
+    <rect x="3.5" y="13.5" width="17" height="6.5" rx="2" />
+    <path d="M7 7.25h.01M7 16.75h.01M11 7.25h.01M11 16.75h.01" />
   </svg>
 );
 
@@ -50,36 +56,48 @@ const ScaleIcon = () => (
   </svg>
 );
 
+const ClockIcon = () => (
+  <svg {...icon}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M12 7.5V12l3 2" />
+  </svg>
+);
+
 const FEATURES = [
   {
-    Icon: LockIcon,
-    title: "Zero-Retention Protocol",
-    body: "Your data never touches the public internet. It is cryptographically wiped the second your audit is complete.",
+    Icon: ServerIcon,
+    title: "Single-Tenant Infrastructure",
+    body: "Your documents are processed on dedicated hardware in a secured Ohio facility — never on public cloud AI services, never shared with third parties.",
   },
   {
     Icon: DocumentIcon,
     title: "Deep Document Context",
-    body: "Our system processes massive 100-page Form ADVs and complex pitch decks in minutes, catching the omissions manual reviews miss.",
+    body: "100-page Form ADVs and complex pitch decks are processed in full, catching omissions manual reviews miss.",
   },
   {
     Icon: ScaleIcon,
     title: "Actionable Deliverables",
-    body: "You receive the flagged risk, the cited SEC rule, and a legally compliant rewrite ready for implementation.",
+    body: "Flagged risks, cited SEC rules, and suggested revisions ready for your counsel's review.",
+  },
+  {
+    Icon: ClockIcon,
+    title: "Defined Retention",
+    body: "Source files are deleted within 30 days of delivery; a deletion confirmation is available on request.",
   },
 ];
 
 const STEPS = [
   {
-    title: "Secure Upload",
-    body: "You upload your marketing drafts via our encrypted, secure portal.",
+    title: "Encrypted Upload",
+    body: "You upload drafts through a secure, encrypted connection directly to our dedicated server.",
   },
   {
-    title: "Air-Gapped Processing",
-    body: "Our offline engine evaluates your claims against strict SEC guidelines, checking for AI-washing, performance guarantees, and missing testimonial disclosures.",
+    title: "Dedicated Processing",
+    body: "Our engine evaluates your claims against Marketing Rule requirements and SEC enforcement precedents — checking for unsubstantiated technology claims, performance presentation issues, and missing testimonial disclosures.",
   },
   {
-    title: "Delivery & Destruction",
-    body: "We deliver your finalized risk report and permanently purge your source files from our hardware.",
+    title: "Delivery & Deletion",
+    body: "You receive your written risk report. Source files are deleted within 30 days; confirmation available.",
   },
 ];
 
@@ -109,9 +127,9 @@ export function AboutUs({ open, onOpen, onClose }) {
     }
   }, [open]);
 
-  const scrollToHowItWorks = () => {
+  const scrollToProcess = () => {
     document
-      .getElementById("how-it-works")
+      .getElementById("our-process")
       ?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -161,55 +179,80 @@ export function AboutUs({ open, onOpen, onClose }) {
         <div className="about-overlay__scroller">
           {/* Section 1 — Hero */}
           <section className="about-hero">
-            <h2>Bulletproof Your RIA Against SEC AI-Washing Fines.</h2>
+            <h2>
+              Find your Marketing Rule exposure — without sending your documents
+              to the cloud.
+            </h2>
             <p className="about-hero__sub">
-              100% Air-Gapped Marketing Rule Audits*. Zero Cloud Leaks. Designed
-              specifically for boutique wealth management firms.
+              Dedicated-infrastructure Marketing Rule reviews for boutique
+              wealth management firms.
             </p>
             <div className="about-hero__actions">
               <a
                 className="btn btn--primary"
-                href={mailto("Free Diagnostic Request — amaryada")}
+                href={mailto("15-Minute Call — Amaryada")}
               >
-                Request a Free Diagnostic
+                Book a 15-Minute Call
               </a>
               <button
                 type="button"
                 className="btn btn--ghost"
-                onClick={scrollToHowItWorks}
+                onClick={scrollToProcess}
               >
-                See How It Works
+                See Our Process
               </button>
             </div>
           </section>
 
-          {/* Section 2 — The Problem */}
-          <section className="about-section">
-            <h3>The SEC is Sweeping. Are You Exposed?</h3>
+          {/* Section 2 — Who we are */}
+          <section className="about-section about-intro">
+            <p className="about-intro__lede">
+              Amaryada (a-maryada — "boundless") is an Ohio-based technology
+              consulting firm helping boutique Registered Investment Advisers
+              manage Marketing Rule (Rule 206(4)-1) risk. We review your
+              marketing corpus — Form ADV disclosures, pitch decks, website
+              copy, performance presentations, testimonial disclosures — and
+              deliver documented findings with suggested revisions, structured
+              for your securities counsel's review.
+            </p>
             <p>
-              In recent months, the SEC has levied hundreds of thousands in
-              combined fines against RIAs for unsubstantiated technology claims
-              and missing disclosures under the Marketing Rule (Rule 206(4)-1).
+              Your documents are processed on dedicated, single-tenant hardware
+              in a secured Ohio facility. They are never sent to public cloud AI
+              services, never shared with third parties, and are deleted within
+              30 days of delivery.
+            </p>
+            <p className="about-intro__note">
+              Amaryada provides compliance review and analysis services, not
+              legal advice.
+            </p>
+          </section>
+
+          {/* Section 3 — The Problem */}
+          <section className="about-section">
+            <h3>The Problem</h3>
+            <p>
+              The SEC has swept dozens of RIAs for Marketing Rule violations —
+              unsubstantiated claims, missing testimonial disclosures, improper
+              performance presentation — with combined penalties in the{" "}
+              <a
+                className="about-link"
+                href={SEC_SWEEP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                millions
+              </a>
+              .
             </p>
             <div className="about-callout">
-              <strong>The Trap:</strong> Uploading your internal Form ADVs,
-              pitch decks, or website copy to public tools like ChatGPT to check
-              for errors exposes your firm to massive data leakage and
-              cybersecurity violations. You need deep analysis without the
-              cloud.
+              Meanwhile, checking your documents with public AI tools means
+              handing internal Form ADVs and pitch decks to a third-party cloud.
             </div>
           </section>
 
-          {/* Section 3 — The Solution */}
+          {/* Section 4 — The Amaryada Approach */}
           <section className="about-section">
-            <h3>The Sovereign Audit Advantage: Amaryada</h3>
-            <p>
-              Amaryada means boundless. We believe your data security should be
-              exactly that. We don't use the public cloud. We bring the audit to
-              the data. Using dedicated, offline AI infrastructure, we
-              cross-reference your entire marketing corpus directly against SEC
-              enforcement precedents.
-            </p>
+            <h3>The Amaryada Approach</h3>
             <div className="about-features">
               {FEATURES.map(({ Icon, title, body }) => (
                 <div className="about-feature" key={title}>
@@ -223,8 +266,8 @@ export function AboutUs({ open, onOpen, onClose }) {
             </div>
           </section>
 
-          {/* Section 4 — How It Works */}
-          <section className="about-section" id="how-it-works">
+          {/* Section 5 — Our Process */}
+          <section className="about-section" id="our-process">
             <h3>Our Process</h3>
             <ol className="about-steps">
               {STEPS.map((step, index) => (
@@ -239,15 +282,15 @@ export function AboutUs({ open, onOpen, onClose }) {
             </ol>
           </section>
 
-          {/* Section 5 — Footer CTA */}
+          {/* Section 6 — CTA */}
           <section className="about-cta">
-            <h3>Don't wait for your next SEC Examination.</h3>
-            <p>Secure your heavily discounted pilot audit today.</p>
+            <h3>Don't wait for your next SEC examination.</h3>
+            <p>Book a 15-minute call about a discounted pilot review.</p>
             <a
               className="btn btn--primary btn--large"
-              href={mailto("15-Minute Strategy Call — amaryada")}
+              href={mailto("15-Minute Call — Discounted Pilot Review")}
             >
-              Book Your 15-Minute Strategy Call
+              Book a 15-Minute Call
             </a>
           </section>
 
@@ -256,6 +299,10 @@ export function AboutUs({ open, onOpen, onClose }) {
               <span>amaryada</span>
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </div>
+            <p className="about-footer__meta">
+              © 2026 Amaryada LLC · US-registered company · US-hosted
+              infrastructure
+            </p>
             <p className="about-disclaimer">{DISCLAIMER}</p>
           </footer>
         </div>

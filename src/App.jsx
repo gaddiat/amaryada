@@ -6,7 +6,7 @@ import { InkWordmark } from "./components/InkWordmark";
 import { AboutUs } from "./components/AboutUs";
 import "./styles.css";
 
-const BASE_TITLE = "amaryada — Air-Gapped SEC Marketing Rule Audits for RIAs";
+const BASE_TITLE = "amaryada — SEC Marketing Rule Reviews for Boutique RIAs";
 
 /* Routes the About overlay to the real URL /about-us.
    - Opening About pushes the URL; closing returns to /
